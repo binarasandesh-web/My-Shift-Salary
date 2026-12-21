@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Shift Salary">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>My Shift & Salary</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f5f9}
+*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#f3f5f9}
+header{background:#111827;color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
+header .sub{color:#b8c2d3;font-size:13px}h1{font-size:23px;margin:0 0 5px}
+main{max-width:720px;margin:auto;padding:15px}
+.card{background:white;border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 3px 15px #18233a0b}
+.hero{font-size:32px;font-weight:800;color:#07865b;margin:5px 0}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f6fa;padding:13px;border-radius:13px}.stat b{display:block;font-size:20px}.muted{color:#667085;font-size:12px}
+h2{font-size:17px;margin:0 0 13px}
+label{font-size:13px;font-weight:650;display:block;margin:10px 0 5px}
+input,select{width:100%;padding:12px;border:1px solid #d7dce5;border-radius:11px;font-size:16px;background:white;color:#172033}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;background:#111827;color:white;cursor:pointer}
+button.secondary{background:#edf1f6;color:#263247}button.danger{background:#fff0f0;color:#b42318}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tabs{display:flex;gap:7px;overflow:auto}.tabs button{white-space:nowrap;padding:9px 12px;font-size:13px}
+.item{border-top:1px solid #edf0f4;padding:12px 0}.item:first-child{border-top:0}
+.itemtop{display:flex;justify-content:space-between;gap:10px;font-weight:700}.pill{font-size:11px;background:#edf7f2;color:#08744e;border-radius:30px;padding:4px 8px}
+.total{display:flex;justify-content:space-between;padding:7px 0}.total strong{font-size:17px}
+.note{background:#fff8e7;border:1px solid #f5dfaa;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#725316}
+.hidden{display:none!important}
+footer{text-align:center;color:#7a8495;font-size:11px;padding:12px 20px 28px}
+</style>
+</head>
+<body>
+<header><h1>My Shift & Salary</h1><div class="sub">Your personal work & pay tracker · Auto-saves on this device</div></header>
+<main>
+<section class="card">
+ <div class="muted" id="monthLabel">MONTHLY NORMAL PAY</div>
+ <div class="hero" id="monthlyPay">£0.00</div>
+ <div class="grid">
+  <div class="stat"><b id="monthHours">0.00 h</b><span class="muted">Hours this month</span></div>
+  <div class="stat"><b id="shiftCount">0</b><span class="muted">Shifts this month</span></div>
+  <div class="stat"><b id="overtimePay">£0.00</b><span class="muted">Weekly overtime total</span></div>
+  <div class="stat"><b id="totalEarnings">£0.00</b><span class="muted">Total gross earnings</span></div>
+ </div>
+ <div class="muted" style="margin-top:10px">Overtime is shown by the week it was worked. The monthly overtime figure is a report of those weekly payments.</div>
+</section>
+
+<section class="card">
+ <h2 id="formTitle">Add a shift</h2>
+ <div class="row">
+  <div><label for="date">Date</label><input id="date" type="date"></div>
+  <div><label for="branch">Branch</label><select id="branch"><option>Littleover</option><option>North</option><option>South</option></select></div>
+ </div>
+ <div class="row">
+  <div><label for="start">Start time</label><input id="start" type="time" value="14:00"></div>
+  <div><label for="finish">Finish time</label><input id="finish" type="time" value="22:00"></div>
+ </div>
+ <label for="break">Unpaid break (minutes)</label><input id="break" type="number" min="0" step="1" value="0">
+ <div class="actions"><button id="saveShift">＋ Add shift</button><button class="secondary hidden" id="cancelEdit">Cancel edit</button></div>
+ <div class="muted" style="margin-top:9px">Overnight shifts are supported. Add each shift once; weekly hours combine all three branches.</div>
+</section>
+
+<section class="card">
+ <h2>Reports</h2>
+ <label for="reportMonth">Choose month</label><input id="reportMonth" type="month">
+ <div class="total"><span>Normal hours (monthly)</span><strong id="normalHours">0.00 h</strong></div>
+ <div class="total"><span>Normal pay (monthly)</span><strong id="normalPay">£0.00</strong></div>
+ <div class="total"><span>Overtime hours (weekly paid)</span><strong id="otHours">0.00 h</strong></div>
+ <div class="total"><span>Overtime pay (weekly)</span><strong id="otPayReport">£0.00</strong></div>
+ <div class="total"><span>Gross earnings</span><strong id="gross">£0.00</strong></div>
+ <label for="deductions">Tax / NI / other deductions (enter from payslip)</label><input id="deductions" type="number" min="0" step="0.01" value="0">
+ <div class="total"><span>Estimated after deductions</span><strong id="net">£0.00</strong></div>
+ <div class="muted">Net pay is an estimate using the deduction amount you enter. This app does not calculate HMRC PAYE or National Insurance automatically.</div>
+</section>
+
+<section class="card">
+ <h2>Weekly overtime payments</h2>
+ <div id="weeklyList" class="muted">No shifts recorded for this month.</div>
+</section>
+
+<section class="card">
+ <h2>Shift history</h2>
+ <div class="tabs"><button id="allFilter">All branches</button><button class="secondary" id="littleFilter">Littleover</button><button class="secondary" id="northFilter">North</button><button class="secondary" id="southFilter">South</button></div>
+ <div id="history" style="margin-top:8px"></div>
+</section>
+
+<section class="card">
+ <h2>Pay settings</h2>
+ <div class="row">
+  <div><label for="normalRate">Normal rate (£/h)</label><input id="normalRate" type="number" min="0" step="0.01" value="12.21"></div>
+  <div><label for="otRate">Overtime rate (£/h)</label><input id="otRate" type="number" min="0" step="0.01" value="8.50"></div>
+ </div>
+ <label for="weeklyLimit">Normal hours per week (combined branches)</label><input id="weeklyLimit" type="number" min="0" step="0.5" value="20">
+ <div class="muted">Weekly calculation runs Monday to Sunday. Normal hours are assigned to the first 20 hours worked in that week across Littleover, North and South. Remaining hours are classified as overtime.</div>
+ <div class="actions"><button class="secondary" id="saveSettings">Save settings</button></div>
+</section>
+
+<section class="card">
+ <h2>Backup & data</h2>
+ <div class="actions"><button class="secondary" id="exportCsv">Export shifts (CSV)</button><button class="secondary" id="backup">Download backup</button><button class="secondary" id="restoreBtn">Restore backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden"></div>
+ <div class="muted" style="margin-top:9px">Your shifts and settings are stored in this browser on this iPhone. Export a backup regularly, especially before clearing Safari website data or changing devices.</div>
+</section>
+
+<div class="note"><b>Important pay-rate check:</b> This tracker uses the rates you entered (£12.21 normal and £8.50 overtime) for estimates. Check your actual pay arrangement with your employer. UK minimum-wage rules may mean these rates need correcting depending on your age and employment status.</div>
+</main>
+<footer>My Shift & Salary · Data stays in this browser unless you export it.</footer>
+<script>
+const $=id=>document.getElementById(id);
+const KEY='myShiftSalary_v1';
+let state={shifts:[],settings:{normalRate:12.21,otRate:8.50,weeklyLimit:20,deductions:0},filter:'All'};
+let editId=null;
+function load(){try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&Array.isArray(s.shifts)){state=s;state.settings={normalRate:12.21,otRate:8.5,weeklyLimit:20,deductions:0,...s.settings};}}catch(e){}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(state));}
+function money(n){return '£'+(Number(n)||0).toFixed(2)}
+function isoToday(){const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)}
+function weekKey(date){const d=new Date(date+'T12:00:00');const day=(d.getDay()+6)%7;d.setDate(d.getDate()-day);return d.toISOString().slice(0,10)}
+function duration(s){const [a,b]=s.start.split(':').map(Number),[c,d]=s.finish.split(':').map(Number);let mins=c*60+d-(a*60+b);if(mins<0)mins+=1440;return Math.max(0,mins-Number(s.breakMins||0))/60}
+function calculations(){
+ const ordered=[...state.shifts].sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start));
+ const used={}, rows=ordered.map(s=>{const hours=duration(s),wk=weekKey(s.date),prior=used[wk]||0,normal=Math.min(hours,Math.max(0,Number(state.settings.weeklyLimit)-prior)),ot=hours-normal;used[wk]=prior+hours;return {...s,hours,normal,ot,normalPay:normal*Number(state.settings.normalRate),otPay:ot*Number(state.settings.otRate),week:wk}});
+ return rows;
+}
+function render(){
+ const month=$('reportMonth').value||isoToday().slice(0,7), rows=calculations(), selected=rows.filter(r=>r.date.slice(0,7)===month);
+ const sum=(key)=>selected.reduce((a,r)=>a+r[key],0);
+ const nh=sum('normal'),oh=sum('ot'),np=sum('normalPay'),op=sum('otPay'),gross=np+op,dh=Math.max(0,Number(state.settings.deductions)||0);
+ $('monthLabel').textContent='MONTHLY NORMAL PAY · '+month;
+ $('monthlyPay').textContent=money(np);$('monthHours').textContent=sum('hours').toFixed(2)+' h';$('shiftCount').textContent=selected.length;
+ $('overtimePay').textContent=money(op);$('totalEarnings').textContent=money(gross);
+ $('normalHours').textContent=nh.toFixed(2)+' h';$('normalPay').textContent=money(np);$('otHours').textContent=oh.toFixed(2)+' h';$('otPayReport').textContent=money(op);$('gross').textContent=money(gross);$('net').textContent=money(gross-dh);
+ $('weeklyList').innerHTML='';
+ const weeks={};selected.forEach(r=>{if(!weeks[r.week])weeks[r.week]={hours:0,ot:0,pay:0};weeks[r.week].hours+=r.hours;weeks[r.week].ot+=r.ot;weeks[r.week].pay+=r.otPay});
+ const entries=Object.entries(weeks).sort((a,b)=>a[0].localeCompare(b[0]));
+ if(!entries.length)$('weeklyList').textContent='No shifts recorded for this month.';
+ entries.forEach(([w,v])=>{const div=document.createElement('div');div.className='item';div.innerHTML=`<div class="itemtop"><span>Week commencing ${w}</span><span>${money(v.pay)}</span></div><div class="muted">${v.hours.toFixed(2)} total hours · ${v.ot.toFixed(2)} overtime hours · weekly overtime payment</div>`;$('weeklyList').appendChild(div)});
+ const history=rows.filter(r=>state.filter==='All'||r.branch===state.filter).sort((a,b)=>(b.date+b.start).localeCompare(a.date+a.start));
+ $('history').innerHTML='';
+ if(!history.length){$('history').innerHTML='<div class="muted" style="padding:12px 0">No shifts added yet.</div>'}
+ history.forEach(r=>{const div=document.createElement('div');div.className='item';div.innerHTML=`<div class="itemtop"><span>${r.branch} <span class="pill">${r.date}</span></span><span>${money(r.normalPay+r.otPay)}</span></div><div class="muted">${r.start}–${r.finish} · ${Number(r.breakMins)||0} min break · ${r.hours.toFixed(2)}h</div><div class="muted">Normal ${r.normal.toFixed(2)}h · Overtime ${r.ot.toFixed(2)}h</div><div class="actions"><button class="secondary" data-edit="${r.id}">Edit</button><button class="danger" data-delete="${r.id}">Delete</button></div>`;$('history').appendChild(div)});
+}
+function resetForm(){editId=null;$('formTitle').textContent='Add a shift';$('saveShift').textContent='＋ Add shift';$('cancelEdit').classList.add('hidden');$('date').value=isoToday();$('start').value='14:00';$('finish').value='22:00';$('branch').value='Littleover';$('break').value='0'}
+$('saveShift').onclick=()=>{const date=$('date').value,start=$('start').value,finish=$('finish').value,breakMins=Number($('break').value);if(!date||!start||!finish||!Number.isFinite(breakMins)||breakMins<0){alert('Please enter a valid date, time and break.');return}const item={id:editId||String(Date.now())+Math.random(),date,start,finish,branch:$('branch').value,breakMins};if(editId){state.shifts=state.shifts.map(s=>s.id===editId?item:s)}else state.shifts.push(item);persist();resetForm();render()};
+$('cancelEdit').onclick=resetForm;
+$('history').onclick=e=>{const id=e.target.dataset.edit||e.target.dataset.delete;if(!id)return;if(e.target.dataset.delete){if(confirm('Delete this shift?')){state.shifts=state.shifts.filter(s=>s.id!==id);persist();render()}}else{const s=state.shifts.find(s=>s.id===id);if(!s)return;editId=id;$('date').value=s.date;$('start').value=s.start;$('finish').value=s.finish;$('branch').value=s.branch;$('break').value=s.breakMins;$('formTitle').textContent='Edit shift';$('saveShift').textContent='Save changes';$('cancelEdit').classList.remove('hidden');window.scrollTo({top:0,behavior:'smooth'})}};
+['allFilter','littleFilter','northFilter','southFilter'].forEach((id,i)=>$(id).onclick=()=>{state.filter=['All','Littleover','North','South'][i];['allFilter','littleFilter','northFilter','southFilter'].forEach((x,j)=>$(x).className=i===j?'':'secondary');render()});
+$('reportMonth').onchange=render;$('deductions').oninput=()=>{state.settings.deductions=Math.max(0,Number($('deductions').value)||0);persist();render()};
+$('saveSettings').onclick=()=>{const n=Number($('normalRate').value),o=Number($('otRate').value),l=Number($('weeklyLimit').value);if(n<0||o<0||l<0||![n,o,l].every(Number.isFinite)){alert('Enter valid settings.');return}state.settings.normalRate=n;state.settings.otRate=o;state.settings.weeklyLimit=l;persist();render();alert('Settings saved.')};
+function download(name,content,type){const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+$('exportCsv').onclick=()=>{const rows=calculations(),head=['Date','Branch','Start','Finish','Break minutes','Hours','Normal hours','Overtime hours','Normal pay','Overtime pay'];const csv=[head,...rows.map(r=>[r.date,r.branch,r.start,r.finish,r.breakMins,r.hours.toFixed(2),r.normal.toFixed(2),r.ot.toFixed(2),r.normalPay.toFixed(2),r.otPay.toFixed(2)])].map(r=>r.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\n');download('shift-history.csv',csv,'text/csv')};
+$('backup').onclick=()=>download('shift-salary-backup.json',JSON.stringify(state,null,2),'application/json');
+$('restoreBtn').onclick=()=>$('restoreFile').click();
+$('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const data=JSON.parse(await f.text());if(!Array.isArray(data.shifts)||!data.settings)throw Error();if(confirm('Replace the current shifts and settings with this backup?')){state=data;persist();init();alert('Backup restored.')}}catch(err){alert('That backup file could not be read.')}e.target.value=''};
+function init(){load();$('normalRate').value=state.settings.normalRate;$('otRate').value=state.settings.otRate;$('weeklyLimit').value=state.settings.weeklyLimit;$('deductions').value=state.settings.deductions||0;$('date').value=isoToday();$('reportMonth').value=isoToday().slice(0,7);render()}
+init();
+</script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
+</body></html>
