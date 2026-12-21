@@ -3,55 +3,76 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#111827">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Shift Salary">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="theme-color" content="#101a2d">\n<meta name="apple-mobile-web-app-capable" content="yes">\n<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n<meta name="apple-mobile-web-app-title" content="Shift Salary">\n<link rel="manifest" href="manifest.webmanifest">\n<link rel="apple-touch-icon" href="icon-192.png">
 <title>My Shift & Salary</title>
 <style>
-:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f5f9}
-*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:#f3f5f9}
-header{background:#111827;color:white;padding:24px 18px 22px;border-radius:0 0 24px 24px}
-header .sub{color:#b8c2d3;font-size:13px}h1{font-size:23px;margin:0 0 5px}
-main{max-width:720px;margin:auto;padding:15px}
-.card{background:white;border-radius:18px;padding:16px;margin:13px 0;box-shadow:0 3px 15px #18233a0b}
-.hero{font-size:32px;font-weight:800;color:#07865b;margin:5px 0}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#f3f6fa;padding:13px;border-radius:13px}.stat b{display:block;font-size:20px}.muted{color:#667085;font-size:12px}
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f6fb;--navy:#101a2d;--teal:#078b68;--muted:#697589;--line:#e8edf4}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);background:linear-gradient(180deg,#eaf1f8 0,#f5f7fb 310px,#f5f7fb 100%);color:#172033}
+header{position:relative;overflow:hidden;background:linear-gradient(135deg,#101a2d 0%,#172d48 62%,#075b55 130%);color:white;padding:27px 20px 28px;border-radius:0 0 30px 30px;box-shadow:0 14px 35px #14243a22}
+header:before{content:"";position:absolute;width:210px;height:210px;border:1px solid #ffffff16;border-radius:50%;right:-75px;top:-105px;box-shadow:0 0 0 22px #ffffff08,0 0 0 46px #ffffff05}
+header:after{content:"";position:absolute;width:105px;height:105px;border-radius:28px;right:24px;bottom:-65px;transform:rotate(28deg);background:linear-gradient(135deg,#ffffff12,#ffffff03)}
+.headtop{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.brandmark{width:43px;height:43px;display:grid;place-items:center;border-radius:15px;background:linear-gradient(145deg,#12b886,#087a62);font-size:22px;box-shadow:0 7px 18px #00a87935}
+.headcopy{min-width:0}.eyebrow{font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#9ed9ca;font-weight:800;margin-bottom:3px}
+h1{font-size:23px;letter-spacing:-.5px;margin:0;font-weight:800}.sub{position:relative;z-index:1;color:#c4d0df;font-size:13px;line-height:1.5;max-width:300px}
+main{max-width:760px;margin:auto;padding:14px 14px 22px}
+.card{background:#fff;border:1px solid #edf1f6;border-radius:21px;padding:17px;margin:13px 0;box-shadow:0 8px 26px #1a2b4609}
+.dashboard{margin-top:-2px;position:relative}
+.sectionhead{display:flex;align-items:center;gap:10px;margin:0 0 15px}
+.sectionicon{width:35px;height:35px;flex:0 0 35px;display:grid;place-items:center;border-radius:12px;background:#eaf7f2;color:#078b68;font-size:17px}
+.sectiontitle{font-size:16px;font-weight:800;letter-spacing:-.2px;margin:0}
+.sectionhint{font-size:11px;color:#8a94a5;margin-top:2px}
+.monthtag{font-size:10px;letter-spacing:1.1px;font-weight:800;color:#748196;text-transform:uppercase}
+.hero{font-size:37px;letter-spacing:-1.4px;font-weight:850;color:#078b68;margin:6px 0 15px;font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.stat{position:relative;overflow:hidden;background:linear-gradient(145deg,#f4f8fc,#f0f5f8);padding:13px;border-radius:15px;border:1px solid #edf2f6;min-height:86px}
+.stat b{display:block;font-size:19px;letter-spacing:-.4px;margin:2px 0 4px;font-variant-numeric:tabular-nums}
+.stat .muted{font-size:11px;line-height:1.35}
+.staticon{float:right;font-size:15px;opacity:.75}
+.muted{color:var(--muted);font-size:12px;line-height:1.5}
+.dashnote{display:flex;gap:8px;align-items:flex-start;background:#f0f8f5;color:#476b60;border-radius:12px;padding:10px 11px;margin-top:13px;font-size:11px;line-height:1.5}
 h2{font-size:17px;margin:0 0 13px}
-label{font-size:13px;font-weight:650;display:block;margin:10px 0 5px}
-input,select{width:100%;padding:12px;border:1px solid #d7dce5;border-radius:11px;font-size:16px;background:white;color:#172033}
+label{font-size:12px;font-weight:750;display:block;margin:12px 0 6px;color:#354258}
+input,select{width:100%;padding:12px 13px;border:1px solid #dce3ec;border-radius:12px;font-size:16px;background:#fbfcfe;color:#172033;outline:none;min-height:45px}
+input:focus,select:focus{border-color:#0b9b75;box-shadow:0 0 0 3px #0b9b7517;background:white}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-button{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;background:#111827;color:white;cursor:pointer}
-button.secondary{background:#edf1f6;color:#263247}button.danger{background:#fff0f0;color:#b42318}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-.tabs{display:flex;gap:7px;overflow:auto}.tabs button{white-space:nowrap;padding:9px 12px;font-size:13px}
-.item{border-top:1px solid #edf0f4;padding:12px 0}.item:first-child{border-top:0}
-.itemtop{display:flex;justify-content:space-between;gap:10px;font-weight:700}.pill{font-size:11px;background:#edf7f2;color:#08744e;border-radius:30px;padding:4px 8px}
-.total{display:flex;justify-content:space-between;padding:7px 0}.total strong{font-size:17px}
-.note{background:#fff8e7;border:1px solid #f5dfaa;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#725316}
+button{border:0;border-radius:12px;padding:12px 15px;font-size:14px;font-weight:750;background:linear-gradient(135deg,#0b9b75,#08765e);color:white;cursor:pointer;box-shadow:0 5px 12px #078b681f}
+button:active{transform:translateY(1px)}
+button.secondary{background:#edf2f7;color:#334155;box-shadow:none}button.danger{background:#fff0f0;color:#b42318;box-shadow:none}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:7px;overflow:auto;padding:2px 0 5px;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}
+.tabs button{white-space:nowrap;padding:9px 12px;font-size:11px;border-radius:30px}
+.item{border-top:1px solid var(--line);padding:13px 0}.item:first-child{border-top:0}
+.itemtop{display:flex;justify-content:space-between;gap:10px;font-weight:750;font-size:13px;align-items:center}
+.pill{font-size:10px;background:#eaf7f1;color:#08744e;border-radius:30px;padding:4px 8px;white-space:nowrap}
+.total{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #f0f2f6;font-size:12px;color:#596579}
+.total:last-of-type{border-bottom:0}.total strong{font-size:14px;color:#182438;font-variant-numeric:tabular-nums;text-align:right}
+.note{background:#fff8e9;border:1px solid #f4e2b7;border-radius:14px;padding:13px;font-size:11px;line-height:1.6;color:#725316;margin:15px 0}
 .hidden{display:none!important}
-footer{text-align:center;color:#7a8495;font-size:11px;padding:12px 20px 28px}
+footer{text-align:center;color:#8a94a5;font-size:10px;padding:12px 20px 30px}
+@media(min-width:600px){main{padding:20px}.card{padding:20px;margin:16px 0}.hero{font-size:42px}}
 </style>
 </head>
 <body>
-<header><h1>My Shift & Salary</h1><div class="sub">Your personal work & pay tracker · Auto-saves on this device</div></header>
+<header>
+ <div class="headtop"><div class="brandmark">£</div><div class="headcopy"><div class="eyebrow">Personal work dashboard</div><h1>My Shift & Salary</h1></div></div>
+ <div class="sub">Track your shifts, branches and pay in one place. Your entries are saved on this iPhone.</div>
+</header>
 <main>
 <section class="card">
  <div class="muted" id="monthLabel">MONTHLY NORMAL PAY</div>
  <div class="hero" id="monthlyPay">£0.00</div>
  <div class="grid">
-  <div class="stat"><b id="monthHours">0.00 h</b><span class="muted">Hours this month</span></div>
-  <div class="stat"><b id="shiftCount">0</b><span class="muted">Shifts this month</span></div>
-  <div class="stat"><b id="overtimePay">£0.00</b><span class="muted">Weekly overtime total</span></div>
-  <div class="stat"><b id="totalEarnings">£0.00</b><span class="muted">Total gross earnings</span></div>
+  <div class="stat"><span class="staticon">◷</span><b id="monthHours">0.00 h</b><span class="muted">Hours this month</span></div>
+  <div class="stat"><span class="staticon">▦</span><b id="shiftCount">0</b><span class="muted">Shifts this month</span></div>
+  <div class="stat"><span class="staticon">↗</span><b id="overtimePay">£0.00</b><span class="muted">Weekly overtime total</span></div>
+  <div class="stat"><span class="staticon">£</span><b id="totalEarnings">£0.00</b><span class="muted">Total gross earnings</span></div>
  </div>
- <div class="muted" style="margin-top:10px">Overtime is shown by the week it was worked. The monthly overtime figure is a report of those weekly payments.</div>
+ <div class="dashnote"><span>ⓘ</span><span>Overtime is grouped by the week it was worked. Monthly overtime shows the total of those weekly payments.</span></div>
 </section>
 
 <section class="card">
- <h2 id="formTitle">Add a shift</h2>
+ <div class="sectionhead"><div class="sectionicon">＋</div><div><h2 class="sectiontitle" id="formTitle">Add a shift</h2><div class="sectionhint">Record a new shift at any branch</div></div></div>
  <div class="row">
   <div><label for="date">Date</label><input id="date" type="date"></div>
   <div><label for="branch">Branch</label><select id="branch"><option>Littleover</option><option>North</option><option>South</option></select></div>
@@ -66,7 +87,7 @@ footer{text-align:center;color:#7a8495;font-size:11px;padding:12px 20px 28px}
 </section>
 
 <section class="card">
- <h2>Reports</h2>
+ <div class="sectionhead"><div class="sectionicon">▤</div><div><h2 class="sectiontitle">Monthly pay report</h2><div class="sectionhint">Review hours, earnings and deductions</div></div></div>
  <label for="reportMonth">Choose month</label><input id="reportMonth" type="month">
  <div class="total"><span>Normal hours (monthly)</span><strong id="normalHours">0.00 h</strong></div>
  <div class="total"><span>Normal pay (monthly)</span><strong id="normalPay">£0.00</strong></div>
@@ -79,18 +100,18 @@ footer{text-align:center;color:#7a8495;font-size:11px;padding:12px 20px 28px}
 </section>
 
 <section class="card">
- <h2>Weekly overtime payments</h2>
+ <div class="sectionhead"><div class="sectionicon">↗</div><div><h2 class="sectiontitle">Weekly overtime</h2><div class="sectionhint">Payments grouped by working week</div></div></div>
  <div id="weeklyList" class="muted">No shifts recorded for this month.</div>
 </section>
 
 <section class="card">
- <h2>Shift history</h2>
+ <div class="sectionhead"><div class="sectionicon">◷</div><div><h2 class="sectiontitle">Shift history</h2><div class="sectionhint">View, edit or remove recorded shifts</div></div></div>
  <div class="tabs"><button id="allFilter">All branches</button><button class="secondary" id="littleFilter">Littleover</button><button class="secondary" id="northFilter">North</button><button class="secondary" id="southFilter">South</button></div>
  <div id="history" style="margin-top:8px"></div>
 </section>
 
 <section class="card">
- <h2>Pay settings</h2>
+ <div class="sectionhead"><div class="sectionicon">⚙</div><div><h2 class="sectiontitle">Pay settings</h2><div class="sectionhint">Your normal rate and weekly overtime rules</div></div></div>
  <div class="row">
   <div><label for="normalRate">Normal rate (£/h)</label><input id="normalRate" type="number" min="0" step="0.01" value="12.21"></div>
   <div><label for="otRate">Overtime rate (£/h)</label><input id="otRate" type="number" min="0" step="0.01" value="8.50"></div>
@@ -101,14 +122,14 @@ footer{text-align:center;color:#7a8495;font-size:11px;padding:12px 20px 28px}
 </section>
 
 <section class="card">
- <h2>Backup & data</h2>
+ <div class="sectionhead"><div class="sectionicon">☁</div><div><h2 class="sectiontitle">Backup & data</h2><div class="sectionhint">Export or restore your shift records</div></div></div>
  <div class="actions"><button class="secondary" id="exportCsv">Export shifts (CSV)</button><button class="secondary" id="backup">Download backup</button><button class="secondary" id="restoreBtn">Restore backup</button><input id="restoreFile" type="file" accept="application/json" class="hidden"></div>
  <div class="muted" style="margin-top:9px">Your shifts and settings are stored in this browser on this iPhone. Export a backup regularly, especially before clearing Safari website data or changing devices.</div>
 </section>
 
-<div class="note"><b>Important pay-rate check:</b> This tracker uses the rates you entered (£12.21 normal and £8.50 overtime) for estimates. Check your actual pay arrangement with your employer. UK minimum-wage rules may mean these rates need correcting depending on your age and employment status.</div>
+<div class="note">⚠️ <b>Important pay-rate check:</b> This tracker uses the rates you entered (£12.21 normal and £8.50 overtime) for estimates. Check your actual pay arrangement with your employer. UK minimum-wage rules may mean these rates need correcting depending on your age and employment status.</div>
 </main>
-<footer>My Shift & Salary · Data stays in this browser unless you export it.</footer>
+<footer>MY SHIFT & SALARY · PRIVATE WORK & PAY TRACKER<br>Data stays in this browser unless you export it.</footer>
 <script>
 const $=id=>document.getElementById(id);
 const KEY='myShiftSalary_v1';
@@ -158,5 +179,4 @@ $('restoreFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{c
 function init(){load();$('normalRate').value=state.settings.normalRate;$('otRate').value=state.settings.otRate;$('weeklyLimit').value=state.settings.weeklyLimit;$('deductions').value=state.settings.deductions||0;$('date').value=isoToday();$('reportMonth').value=isoToday().slice(0,7);render()}
 init();
 </script>
-<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));}</script>\n</body></html>
